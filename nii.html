@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explosion Button</title>
+  <link rel="stylesheet" href="nii.css">
+</head>
+<body>
+  <div class="hero">
+   <button class="btn" id="btn">Click Here!</button>
+  </div>
+</body>
+<script>
+    const btn = document.getElementById("btn");
+
+// explosion effect
+btn.onclick = function () {
+  const rect = btn.getBoundingClientRect(); // button position
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  for (let i = 0; i < 24; i++) {
+    const dot = document.createElement("span");
+    dot.classList.add("explosion-dot");
+    document.body.appendChild(dot);
+
+    // place dot at button center
+    dot.style.left = centerX + "px";
+    dot.style.top = centerY + "px";
+
+    // random explosion angle + distance
+    const angle = Math.random() * 2 * Math.PI;
+    const distance = Math.random() * 150 + 50; // 50–200px
+    const x = Math.cos(angle) * distance + "px";
+    const y = Math.sin(angle) * distance + "px";
+
+    // set CSS vars
+    dot.style.setProperty("--x", x);
+    dot.style.setProperty("--y", y);
+
+    // trigger animation
+    dot.classList.add("anim");
+
+    // cleanup after animation
+    setTimeout(() => dot.remove(), 700);
+  }
+};
+
+
+const redirectUrl = "index.html"; // replace with your target page
+
+btn.onclick = function () {
+  const rect = btn.getBoundingClientRect(); 
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  for (let i = 0; i < 50; i++) {  // explosion dots
+    const dot = document.createElement("span");
+    dot.classList.add("explosion-dot");
+    document.body.appendChild(dot);
+
+    dot.style.left = centerX + "px";
+    dot.style.top = centerY + "px";
+
+    const angle = Math.random() * 2 * Math.PI;
+    const distance = Math.random() * 300 + 100;
+    const x = Math.cos(angle) * distance + "px";
+    const y = Math.sin(angle) * distance + "px";
+
+    dot.style.setProperty("--x", x);
+    dot.style.setProperty("--y", y);
+
+    dot.classList.add("anim");
+
+    setTimeout(() => dot.remove(), 1200); // match animation duration
+  }
+
+  // Redirect after animation ends
+  setTimeout(() => {
+    window.location.href = redirectUrl;
+  }, 1200);  // match animation duration
+};
+
+
+</script>
+</html>
